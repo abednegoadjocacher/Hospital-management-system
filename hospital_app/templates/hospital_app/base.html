@@ -1,0 +1,52 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GCTTU Hospital Management System</title>
+    <link rel="stylesheet" href="{% static 'hospital_app/css/styles.css' %}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+{% block content %}
+<main>
+
+</main>
+{% endblock content %}
+
+
+
+ <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-hospital"></i> MediCare HMS</h3>
+                    <p>Providing quality healthcare management solutions for educational institutions.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <!-- <li><a href="login.html">Login</a></li> -->
+                        <li><a href="{% url 'register' %}">Register</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-phone"></i> +233 (0) 596-256-996</p>
+                    <p><i class="fas fa-envelope"></i> info@medicare-hms.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Ghana Communication Techhnology University, Tesano</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 MediCare Hospital Management System. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{% static 'hospital_app/js/script.js' %}"></script>
+</body>
+</html>

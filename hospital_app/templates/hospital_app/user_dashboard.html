@@ -1,0 +1,162 @@
+{% load static %}
+{% load status_filters %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard - MediCare HMS</title>
+    <link rel="stylesheet" href="{% static 'hospital_app/css/styles.css' %}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-hospital"></i>
+                <span>GCTU MediCare</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <span class="nav-link">Welcome, {{ user.first_name }} {{ user.last_name }}</span>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'logout' %}" class="nav-link">Logout</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Dashboard Content -->
+    <div class="dashboard">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1><i class="fas fa-user"></i> My Dashboard</h1>
+                <p>Manage your appointments and health information</p>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h4>{{ upcoming_appointments }}</h4>
+                    <p>Upcoming Appointments</p>
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <div class="stat-card">
+                    <h4>{{ completed_appointments }}</h4>
+                    <p>Completed Visits</p>
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="stat-card">
+                    <h4>{{ pending_appointments }}</h4>
+                    <p>Pending Confirmations</p>
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="stat-card">
+                    <h4>{{ cancelled_appointments }}</h4>
+                    <p>Cancelled</p>
+                    <i class="fas fa-times-circle"></i>
+                </div>
+            </div>
+
+            <!-- Dashboard Navigation -->
+            <div class="dashboard-nav">
+                <button class="active" onclick="showSection(event, 'appointments')">My Appointments</button>
+                <button onclick="showSection(event, 'book')">Book Appointment</button>
+                <button onclick="showSection(event, 'history')">Medical History</button>
+                <button onclick="showSection(event, 'profile')">Profile</button>
+            </div>
+
+            <!-- Appointments Section -->
+            <div id="appointments" class="dashboard-section">
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+
+                {% if appointments %}
+                <div class="table-wrapper">
+                    <table class="appointment-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Provider</th>
+                                <th>Type</th>
+                                <th>Status</th>
+                                <th>Notes</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for appointment in appointments %}
+                            <tr>
+                                <td>{{ appointment.appointment_date }}</td>
+                                <td>{{ appointment.appointment_time }}</td>
+                                <td>{{ appointment.provider.user.get_full_name }}</td>
+                                <td>{{ appointment.get_appointment_type_display }}</td>
+                                <td>
+                                    <span class="status-badge {{ appointment.status|status_color }}">
+                                        {{ appointment.status|title }}
+                                    </span>
+                                </td>
+                                <td>{{ appointment.notes|default:"-" }}</td>
+                                <td>
+                                    {% if appointment.status == 'pending' or appointment.status == 'confirmed' %}
+                                        <form method="post" action="{% url 'cancel_appointment' appointment.id %}" onsubmit="return confirm('Cancel this appointment?');">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="reason" value="Cancelled by user from dashboard">
+                                            <button type="submit" class="btn-danger-sm">Cancel</button>
+                                        </form>
+                                    {% else %}
+                                        <span class="muted">-</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                    <p class="info-text">You have not booked any appointments yet.</p>
+                {% endif %}
+            </div>
+
+            <!-- Book Appointment Section -->
+            <div id="book" class="dashboard-section" style="display: none;">
+                <!-- Your booking form goes here -->
+                 {% include 'hospital_app/book_appointment_form.html' %}
+            </div>
+
+            <!-- Medical History Section -->
+            <div id="history" class="dashboard-section" style="display: none;">
+                <!-- Your medical history content goes here -->
+            </div>
+
+            <!-- Profile Section -->
+            <div id="profile" class="dashboard-section" style="display: none;">
+                <!-- Your profile update form goes here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showSection(event, sectionName) {
+            const sections = document.querySelectorAll('.dashboard-section');
+            sections.forEach(section => section.style.display = 'none');
+            document.getElementById(sectionName).style.display = 'block';
+
+            const buttons = document.querySelectorAll('.dashboard-nav button');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        const dateInput = document.getElementById('preferredDate');
+        if (dateInput) {
+            dateInput.min = new Date().toISOString().split('T')[0];
+        }
+    </script>
+</body>
+</html>

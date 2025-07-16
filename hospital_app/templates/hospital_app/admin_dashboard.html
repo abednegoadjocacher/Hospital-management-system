@@ -1,0 +1,161 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - MediCare HMS</title>
+    <link rel="stylesheet" href="{% static 'hospital_app/css/styles.css' %}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-hospital"></i>
+                <span>MediCare HMS</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <span class="nav-link">Welcome, Admin</span>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'logout' %}" class="nav-link">Logout</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Dashboard Content -->
+    <div class="dashboard">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1><i class="fas fa-tachometer-alt"></i> Admin Dashboard</h1>
+                <p>Manage all hospital operations and monitor system performance</p>
+            </div>
+
+            <!-- Statistics Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h4>{{ total_users }}</h4>
+                    <p>Total Users</p>
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-card">
+                    <h4>{{ total_doctors }}</h4>
+                    <p>Doctors</p>
+                    <i class="fas fa-user-md"></i>
+                </div>
+                <div class="stat-card">
+                    <h4>{{ total_nurses }}</h4>
+                    <p>Nurses</p>
+                    <i class="fas fa-user-nurse"></i>
+                </div>
+                <div class="stat-card">
+                    <h4>{{ today_appointments }}</h4>
+                    <p>Appointments Today</p>
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+            </div>
+
+            <!-- Dashboard Navigation -->
+            <div class="dashboard-nav">
+                <button class="active" onclick="showSection('overview')">Overview</button>
+                <button onclick="showSection('users')">Manage Users</button>
+                <button onclick="showSection('providers')">Healthcare Providers</button>
+                <button onclick="showSection('appointments')">Appointments</button>
+                <button onclick="showSection('reports')">Reports</button>
+            </div>
+
+            <!-- Overview Section -->
+            <div id="overview" class="dashboard-section">
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <h3><i class="fas fa-chart-line"></i> Recent Activity</h3>
+                        <!-- Overview content here -->
+                    </div>
+                    <div class="dashboard-card">
+                        <h3><i class="fas fa-exclamation-triangle"></i> System Alerts</h3>
+                        <!-- System alerts here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Users Management Section -->
+            <div id="users" class="dashboard-section" style="display: none;">
+                <div class="dashboard-card">
+                    <h3><i class="fas fa-users"></i> User Management</h3>
+                    <!-- Users table content -->
+                </div>
+            </div>
+
+            <!-- Healthcare Providers Section -->
+            <div id="providers" class="dashboard-section" style="display: none;">
+                <div class="dashboard-card">
+                    <h3><i class="fas fa-user-md"></i> Healthcare Providers Management</h3>
+
+                    <!-- ✅ Add New Role Assignment Form -->
+                    <form method="post" action="{% url 'assign_provider' %}" style="margin-bottom: 20px;">
+                        {% csrf_token %}
+                        <div style="display: flex; gap: 10px;">
+                            <select name="user_id" required style="flex: 1; padding: 8px;">
+                                <option value="" disabled selected>Select User</option>
+                                {% for user in eligible_users %}
+                                    <option value="{{ user.id }}">{{ user.get_full_name }} - {{ user.email }}</option>
+                                {% endfor %}
+                            </select>
+
+                            <select name="role" required style="flex: 1; padding: 8px;">
+                                <option value="" disabled selected>Select Role</option>
+                                <option value="doctor">Doctor</option>
+                                <option value="nurse">Nurse</option>
+                            </select>
+
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-user-plus"></i> Assign Role
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Providers table -->
+                </div>
+            </div>
+
+            <!-- Appointments Section -->
+            <div id="appointments" class="dashboard-section" style="display: none;">
+                <div class="dashboard-card">
+                    <h3><i class="fas fa-calendar-alt"></i> Appointments Overview</h3>
+                    <!-- Appointments table -->
+                </div>
+            </div>
+
+            <!-- Reports Section -->
+            <div id="reports" class="dashboard-section" style="display: none;">
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <h3><i class="fas fa-chart-bar"></i> Monthly Statistics</h3>
+                        <!-- Statistics here -->
+                    </div>
+                    <div class="dashboard-card">
+                        <h3><i class="fas fa-download"></i> Export Reports</h3>
+                        <!-- Export buttons -->
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function showSection(sectionName) {
+            const sections = document.querySelectorAll('.dashboard-section');
+            sections.forEach(section => section.style.display = 'none');
+            document.getElementById(sectionName).style.display = 'block';
+            const buttons = document.querySelectorAll('.dashboard-nav button');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>

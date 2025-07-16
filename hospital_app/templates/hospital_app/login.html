@@ -1,0 +1,110 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - MediCare HMS</title>
+    <link rel="stylesheet" href="{% static 'hospital_app/css/styles.css' %}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-hospital"></i>
+                <span>GCTU MediCare</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="{% url 'home' %}" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'register' %}" class="nav-link">Register</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Login Form -->
+    <div class="form-container">
+        <h2 style="text-align: center; color: #2c5aa0; margin-bottom: 2rem;">
+            <i class="fas fa-sign-in-alt"></i> Login
+        </h2>
+        
+        {% if messages %}
+            <ul class="form-messages">
+                {% for message in messages %}
+                <li class="{{ message.tags }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+        <form method="POST" action="{% url 'login' %}">
+        {% csrf_token %}
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+
+            <!-- <div class="form-group">
+                <label for="userType">Login as:</label>
+                <select id="userType" name="userType" required>
+                    <option value="">Select user type...</option>
+                    <option value="admin">Admin</option>
+                    <option value="doctor">Doctor</option>
+                    <option value="nurse">Nurse</option>
+                    <option value="student">Student</option>
+                    <option value="lecturer">Lecturer</option>
+                    <option value="staff">Non-Teaching Staff</option>
+                </select>
+            </div> -->
+
+            <button type="submit" class="btn-submit">
+                <i class="fas fa-sign-in-alt"></i> Login
+            </button>
+        </form>
+
+        <div class="form-links">
+            <p><a href="#" onclick="alert('Password reset functionality would be implemented here')">Forgot Password?</a></p>
+            <p>Don't have an account? <a href="{% url 'register' %}">Register here</a></p>
+        </div>
+    </div>
+
+    <!-- <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const userType = document.getElementById('userType').value;
+            
+            // Here you would typically authenticate with your Django backend
+            console.log('Login attempt:', { email, userType });
+            
+            // Simulate login and redirect based on user type
+            switch(userType) {
+                case 'admin':
+                    window.location.href = 'admin-dashboard.html';
+                    break;
+                case 'doctor':
+                case 'nurse':
+                    window.location.href = 'provider-dashboard.html';
+                    break;
+                case 'student':
+                case 'lecturer':
+                case 'staff':
+                    window.location.href = 'user-dashboard.html';
+                    break;
+                default:
+                    alert('Please select a user type');
+            }
+        });
+    </script> -->
+</body>
+</html>

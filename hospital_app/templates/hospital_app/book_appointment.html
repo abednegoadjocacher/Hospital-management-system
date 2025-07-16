@@ -1,0 +1,71 @@
+{% extends 'hospital_app/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4">Book an Appointment</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="post" action="{% url 'book_appointment' %}">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label for="provider" class="form-label">Select Provider</label>
+            <select class="form-select" id="provider" name="provider" required>
+                <optgroup label="Doctors">
+                    {% for doctor in doctors %}
+                        <option value="{{ doctor.id }}">{{ doctor.user.get_full_name }} (Doctor - {{ doctor.specialization }})</option>
+                    {% endfor %}
+                </optgroup>
+                <optgroup label="Nurses">
+                    {% for nurse in nurses %}
+                        <option value="{{ nurse.id }}">{{ nurse.user.get_full_name }} (Nurse - {{ nurse.specialization }})</option>
+                    {% endfor %}
+                </optgroup>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label for="appointmentType" class="form-label">Appointment Type</label>
+            <select class="form-select" id="appointmentType" name="appointmentType" required>
+                <option value="general">General Checkup</option>
+                <option value="consultation">Consultation</option>
+                <option value="follow-up">Follow-up</option>
+                <option value="emergency">Emergency</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label for="preferredDate" class="form-label">Preferred Date</label>
+            <input type="date" class="form-control" id="preferredDate" name="preferredDate" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="preferredTime" class="form-label">Preferred Time</label>
+            <input type="time" class="form-control" id="preferredTime" name="preferredTime" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="reason" class="form-label">Reason for Appointment</label>
+            <textarea class="form-control" id="reason" name="reason" rows="3" placeholder="Enter the reason for this appointment" required></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label for="notificationMethod" class="form-label">Notification Method</label>
+            <select class="form-select" id="notificationMethod" name="notificationMethod" required>
+                <option value="email">Email</option>
+                <option value="sms">SMS</option>
+                <option value="both">Both Email and SMS</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Book Appointment</button>
+        <a href="{% url 'user_dashboard' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock content %}

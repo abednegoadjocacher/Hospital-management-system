@@ -1,0 +1,207 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register -GCTU MediCare</title>
+    <link rel="stylesheet" href="{% static 'hospital_app/css/styles.css' %}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-hospital"></i>
+                <span>GCTU MediCare</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="{% url 'home' %}" class="nav-link">Home</a></li>
+                {% if user.is_authenticated %}
+                    <li class="nav-item"><span class="nav-link">Hi, {{ user.first_name }}</span></li>
+                    <li class="nav-item"><a href="{% url 'logout' %}" class="nav-link">Logout</a></li>
+                {% else %}
+                    <li class="nav-item"><a href="{% url 'login' %}" class="nav-link">Login</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Registration Form -->
+    <div class="form-container">
+        <h2 style="text-align: center; color: #2c5aa0; margin-bottom: 2rem;">
+            <i class="fas fa-user-plus"></i> Register
+        </h2>
+
+        
+      <!-- Registration Forms -->
+<form id="registrationForm" method="POST">
+    {% csrf_token %}
+
+    <!-- User Type Selection (moved inside form) -->
+    <div class="form-group">
+        <label for="userType">Select User Type:</label>
+        <select id="userType" name="userType" required>
+            <option value="">Choose your role...</option>
+            <option value="student">Student</option>
+            <option value="lecturer">Lecturer</option>
+            <option value="staff">Non-Teaching Staff</option>
+        </select>
+    </div>
+
+            <!-- Common Fields -->
+            <div class="form-group">
+                <label for="firstName">First Name:</label>
+                <input type="text" id="firstName" name="firstName" required>
+            </div>
+            <div class="form-group">
+                <label for="lastName">Last Name:</label>
+                <input type="text" id="lastName" name="lastName" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="phone">Phone Number:</label>
+                <input type="tel" id="phone" name="phone" required>
+            </div>
+
+            <!-- Student Fields -->
+            <div id="studentFields" style="display: none;">
+                <div class="form-group"><label for="studentId">Student ID:</label>
+                    <input type="text" id="studentId" name="studentId">
+                </div>
+                <div class="form-group"><label for="program">Program/Course:</label>
+                    <input type="text" id="program" name="program">
+                </div>
+                <div class="form-group"><label for="year">Year of Study:</label>
+                    <select id="year" name="year">
+                        <option value="">Select Year...</option>
+                        <option value="1">First Year</option>
+                        <option value="2">Second Year</option>
+                        <option value="3">Third Year</option>
+                        <option value="4">Fourth Year</option>
+                        <option value="graduate">Graduate</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Lecturer Fields -->
+            <div id="lecturerFields" style="display: none;">
+                <div class="form-group"><label for="department">Department:</label>
+                    <input type="text" id="department" name="department">
+                </div>
+                <div class="form-group"><label for="employeeId">Employee ID:</label>
+                    <input type="text" id="employeeId" name="employeeId">
+                </div>
+                <div class="form-group"><label for="position">Position:</label>
+                    <select id="position" name="position">
+                        <option value="">Select Position...</option>
+                        <option value="assistant_professor">Assistant Professor</option>
+                        <option value="associate_professor">Associate Professor</option>
+                        <option value="professor">Professor</option>
+                        <option value="lecturer">Lecturer</option>
+                        <option value="senior_lecturer">Senior Lecturer</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Staff Fields -->
+            <div id="staffFields" style="display: none;">
+                <div class="form-group"><label for="staffDepartment">Department:</label>
+                    <input type="text" id="staffDepartment" name="staffDepartment">
+                </div>
+                <div class="form-group"><label for="staffEmployeeId">Employee ID:</label>
+                    <input type="text" id="staffEmployeeId" name="staffEmployeeId">
+                </div>
+                <div class="form-group"><label for="staffRole">Role:</label>
+                    <select id="staffRole" name="staffRole">
+                        <option value="">Select Role...</option>
+                        <option value="administrative">Administrative Staff</option>
+                        <option value="technical">Technical Staff</option>
+                        <option value="maintenance">Maintenance Staff</option>
+                        <option value="security">Security Staff</option>
+                        <option value="library">Library Staff</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Password Fields -->
+            <div class="form-group"><label for="password">Password:</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <div class="form-group"><label for="confirmPassword">Confirm Password:</label>
+                <input type="password" id="confirmPassword" name="confirmPassword" required>
+            </div>
+
+            <!-- Emergency Contact -->
+            <div class="form-group"><label for="emergencyContact">Emergency Contact Name:</label>
+                <input type="text" id="emergencyContact" name="emergencyContact" required>
+            </div>
+            <div class="form-group"><label for="emergencyPhone">Emergency Contact Phone:</label>
+                <input type="tel" id="emergencyPhone" name="emergencyPhone" required>
+            </div>
+
+            <!-- Medical Conditions -->
+            <div class="form-group"><label for="medicalConditions">Known Medical Conditions (Optional):</label>
+                <textarea id="medicalConditions" name="medicalConditions" rows="3" placeholder="List any known medical conditions, allergies, or medications..."></textarea>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn-submit">
+                <i class="fas fa-user-plus"></i> Register
+            </button>
+        </form>
+
+        <div class="form-links">
+            <p>Already have an account? <a href="{% url 'login' %}">Login here</a></p>
+        </div>
+    </div>
+
+    <!-- JavaScript to toggle fields -->
+    <script>
+        document.getElementById('userType').addEventListener('change', function () {
+            const userType = this.value;
+            const form = document.getElementById('registrationForm');
+            const studentFields = document.getElementById('studentFields');
+            const lecturerFields = document.getElementById('lecturerFields');
+            const staffFields = document.getElementById('staffFields');
+
+            // Hide all fields
+            studentFields.style.display = 'none';
+            lecturerFields.style.display = 'none';
+            staffFields.style.display = 'none';
+
+            if (userType) {
+                form.style.display = 'block';
+                switch (userType) {
+                    case 'student':
+                        studentFields.style.display = 'block';
+                        break;
+                    case 'lecturer':
+                        lecturerFields.style.display = 'block';
+                        break;
+                    case 'staff':
+                        staffFields.style.display = 'block';
+                        break;
+                }
+            } else {
+                form.style.display = 'none';
+            }
+        });
+
+        // Validate password match
+        document.getElementById('registrationForm').addEventListener('submit', function (e) {
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            if (password !== confirmPassword) {
+                e.preventDefault();
+                alert('Passwords do not match!');
+            }
+        });
+    </script>
+</body>
+</html>

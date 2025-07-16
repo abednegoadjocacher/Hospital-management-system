@@ -1,0 +1,183 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GCTTU Hospital Management System</title>
+    <link rel="stylesheet" href="{% static 'hospital_app/css/styles.css' %}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-hospital"></i>
+                <span>GCTU MediCare</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#home" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#services" class="nav-link">Services</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#about" class="nav-link">About</a>
+                </li>
+                {% if not user.is_authenticated %}
+                    <li class="nav-item">
+                        <a href="{% url 'login' %}" class="nav-link">Login</a>
+                    </li>
+                {% endif %}
+                <li class="nav-item">
+                    <a href="{% url 'register' %}" class="nav-link btn-register">Register</a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>Welcome to GCTU Hospital Management System</h1>
+                <p>Streamlined healthcare management for students, staff, and faculty. Book appointments, manage schedules, and access quality healthcare services.</p>
+                <div class="hero-buttons">
+                    <a href="{% url 'register' %}" class="btn btn-primary">Get Started</a>
+                    <a href="#services" class="btn btn-secondary">Learn More</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <i class="fas fa-user-md"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2>Our Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fas fa-calendar-check"></i>
+                    <h3>Appointment Booking</h3>
+                    <p>Easy online appointment scheduling with doctors and nurses</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-bell"></i>
+                    <h3>Smart Notifications</h3>
+                    <p>SMS and email reminders for upcoming appointments</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-user-friends"></i>
+                    <h3>Multi-User Support</h3>
+                    <p>Separate portals for students, lecturers, and staff</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Admin Dashboard</h3>
+                    <p>Comprehensive management and analytics tools</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- User Types Section -->
+    <section class="user-types">
+        <div class="container">
+            <h2>Register Based on Your Role</h2>
+            <div class="user-types-grid">
+                <div class="user-type-card">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h3>Students</h3>
+                    <p>Register with your student ID for quick access to healthcare services</p>
+                    <a href="{% url 'register' %}?type=student" class="btn btn-outline">Register as Student</a>
+                </div>
+                <div class="user-type-card">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <h3>Lecturers</h3>
+                    <p>Faculty members can register and manage their healthcare appointments</p>
+                    <a href="{% url 'register' %}?type=lecturer" class="btn btn-outline">Register as Lecturer</a>
+                </div>
+                <div class="user-type-card">
+                    <i class="fas fa-users"></i>
+                    <h3>Non-Teaching Staff</h3>
+                    <p>Administrative and support staff registration portal</p>
+                    <a href="{% url 'register' %}?type=staff" class="btn btn-outline">Register as Staff</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>About GCTU MediCare</h2>
+                    <p>Our Hospital Management System is designed specifically for educational institutions, providing comprehensive healthcare management for students, faculty, and staff.</p>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Role-based access control</li>
+                        <li><i class="fas fa-check"></i> Automated appointment reminders</li>
+                        <li><i class="fas fa-check"></i> Real-time appointment tracking</li>
+                        <li><i class="fas fa-check"></i> Comprehensive admin dashboard</li>
+                    </ul>
+                </div>
+                <div class="about-stats">
+                    <div class="stat">
+                        <h3>500+</h3>
+                        <p>Active Users</p>
+                    </div>
+                    <div class="stat">
+                        <h3>50+</h3>
+                        <p>Healthcare Providers</p>
+                    </div>
+                    <div class="stat">
+                        <h3>1000+</h3>
+                        <p>Appointments Managed</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-hospital"></i> MediCare HMS</h3>
+                    <p>Providing quality healthcare management solutions for educational institutions.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <!-- <li><a href="login.html">Login</a></li> -->
+                        <li><a href="{% url 'register' %}">Register</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-phone"></i> +233 (0) 596-256-996</p>
+                    <p><i class="fas fa-envelope"></i> info@medicare-hms.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Ghana Communication Techhnology University, Tesano</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 MediCare Hospital Management System. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{% static 'hospital_app/js/script.js' %}"></script>
+</body>
+</html>

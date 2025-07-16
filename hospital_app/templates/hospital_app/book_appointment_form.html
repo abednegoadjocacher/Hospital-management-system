@@ -1,0 +1,61 @@
+<form method="POST" action="{% url 'book_appointment' %}" class="form-container">
+    {% csrf_token %}
+    <h3 class="form-title">Book an Appointment</h3>
+
+    <!-- Provider -->
+    <div class="form-group">
+        <label for="provider">Select Provider</label>
+        <select name="provider" id="provider" required>
+            <option value="">-- Choose a Provider --</option>
+            {% for doctor in doctors %}
+                <option value="{{ doctor.id }}">Dr. {{ doctor.user.get_full_name }}</option>
+            {% endfor %}
+            {% for nurse in nurses %}
+                <option value="{{ nurse.id }}">Nurse {{ nurse.user.get_full_name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <!-- Date -->
+    <div class="form-group">
+        <label for="preferredDate">Preferred Date</label>
+        <input type="date" name="preferredDate" id="preferredDate" required>
+    </div>
+
+    <!-- Time -->
+    <div class="form-group">
+        <label for="preferredTime">Preferred Time</label>
+        <input type="time" name="preferredTime" id="preferredTime" required>
+    </div>
+
+    <!-- Appointment Type -->
+    <div class="form-group">
+        <label for="appointmentType">Appointment Type</label>
+        <select name="appointmentType" id="appointmentType" required>
+            <option value="">-- Choose Appointment Type --</option>
+            <option value="consultation">Consultation</option>
+            <option value="follow_up">Follow-Up</option>
+            <option value="emergency">Emergency</option>
+            <option value="checkup">General Checkup</option>
+        </select>
+    </div>
+
+    <!-- Reason -->
+    <div class="form-group">
+        <label for="reason">Reason for Appointment</label>
+        <textarea name="reason" id="reason" rows="3" placeholder="Describe the reason..." required></textarea>
+    </div>
+
+    <!-- Notification Method -->
+    <div class="form-group">
+        <label for="notificationMethod">Notification Method</label>
+        <select name="notificationMethod" id="notificationMethod" required>
+            <option value="">-- Choose Notification Method --</option>
+            <option value="email">Email</option>
+            <option value="sms">SMS</option>
+            <option value="both">Email + SMS</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn-submit">Book Appointment</button>
+</form>

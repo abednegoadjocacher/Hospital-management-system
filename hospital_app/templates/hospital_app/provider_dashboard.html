@@ -1,0 +1,365 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Provider Dashboard - MediCare HMS</title>
+    <link rel="stylesheet" href="{% static 'hospital_app/css/styles.css' %}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-hospital"></i>
+                <span>MediCare HMS</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <span class="nav-link">Welcome, Dr. Sarah Johnson</span>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">Logout</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Dashboard Content -->
+    <div class="dashboard">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1><i class="fas fa-user-md"></i> Provider Dashboard</h1>
+                <p>Manage your appointments and patient care</p>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h4>8</h4>
+                    <p>Today's Appointments</p>
+                    <i class="fas fa-calendar-day"></i>
+                </div>
+                <div class="stat-card">
+                    <h4>5</h4>
+                    <p>Pending Confirmations</p>
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="stat-card">
+                    <h4>32</h4>
+                    <p>Completed This Month</p>
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="stat-card">
+                    <h4>3</h4>
+                    <p>Cancelled This Month</p>
+                    <i class="fas fa-times-circle"></i>
+                </div>
+            </div>
+
+            <!-- Dashboard Navigation -->
+            <div class="dashboard-nav">
+                <button class="active" onclick="showSection('appointments')">My Appointments</button>
+                <button onclick="showSection('schedule')">Schedule</button>
+                <button onclick="showSection('patients')">Patient Records</button>
+                <button onclick="showSection('availability')">Availability</button>
+            </div>
+
+            <!-- Appointments Section -->
+            <div id="appointments" class="dashboard-section">
+                <div class="dashboard-card">
+                    <h3><i class="fas fa-calendar-alt"></i> My Appointments</h3>
+                    
+                    <div style="margin-bottom: 20px;">
+                        <select style="padding: 8px; margin-right: 10px; border: 1px solid #ddd; border-radius: 4px;">
+                            <option>Today</option>
+                            <option>Tomorrow</option>
+                            <option>This Week</option>
+                            <option>All</option>
+                        </select>
+                        <select style="padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                            <option>All Status</option>
+                            <option>Pending</option>
+                            <option>Confirmed</option>
+                            <option>Completed</option>
+                        </select>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Time</th>
+                                    <th>Patient</th>
+                                    <th>Type</th>
+                                    <th>Reason</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>09:00 AM</td>
+                                    <td>John Doe (Student)</td>
+                                    <td>General Checkup</td>
+                                    <td>Routine examination</td>
+                                    <td><span class="status-badge status-pending">Pending</span></td>
+                                    <td>
+                                        <button class="btn btn-primary" style="padding: 5px 10px; margin-right: 5px;" onclick="confirmAppointment(1)">Confirm</button>
+                                        <button class="btn btn-outline" style="padding: 5px 10px; margin-right: 5px;">View</button>
+                                        <button class="btn btn-outline" style="padding: 5px 10px; background: #dc3545; color: white;" onclick="cancelAppointment(1)">Cancel</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>10:30 AM</td>
+                                    <td>Jane Smith (Lecturer)</td>
+                                    <td>Consultation</td>
+                                    <td>Headache and fatigue</td>
+                                    <td><span class="status-badge status-confirmed">Confirmed</span></td>
+                                    <td>
+                                        <button class="btn btn-primary" style="padding: 5px 10px; margin-right: 5px;" onclick="markCompleted(2)">Mark Complete</button>
+                                        <button class="btn btn-outline" style="padding: 5px 10px; margin-right: 5px;">View</button>
+                                        <button class="btn btn-outline" style="padding: 5px 10px; background: #dc3545; color: white;" onclick="cancelAppointment(2)">Cancel</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>02:00 PM</td>
+                                    <td>Mike Johnson (Staff)</td>
+                                    <td>Follow-up</td>
+                                    <td>Blood pressure check</td>
+                                    <td><span class="status-badge status-confirmed">Confirmed</span></td>
+                                    <td>
+                                        <button class="btn btn-primary" style="padding: 5px 10px; margin-right: 5px;" onclick="markCompleted(3)">Mark Complete</button>
+                                        <button class="btn btn-outline" style="padding: 5px 10px; margin-right: 5px;">View</button>
+                                        <button class="btn btn-outline" style="padding: 5px 10px; background: #dc3545; color: white;" onclick="cancelAppointment(3)">Cancel</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Schedule Section -->
+            <div id="schedule" class="dashboard-section" style="display: none;">
+                <div class="dashboard-card">
+                    <h3><i class="fas fa-calendar-week"></i> Weekly Schedule</h3>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; margin-bottom: 20px;">
+                        <div style="text-align: center; font-weight: bold; padding: 10px; background: #f8f9fa; border-radius: 5px;">Mon</div>
+                        <div style="text-align: center; font-weight: bold; padding: 10px; background: #f8f9fa; border-radius: 5px;">Tue</div>
+                        <div style="text-align: center; font-weight: bold; padding: 10px; background: #f8f9fa; border-radius: 5px;">Wed</div>
+                        <div style="text-align: center; font-weight: bold; padding: 10px; background: #f8f9fa; border-radius: 5px;">Thu</div>
+                        <div style="text-align: center; font-weight: bold; padding: 10px; background: #f8f9fa; border-radius: 5px;">Fri</div>
+                        <div style="text-align: center; font-weight: bold; padding: 10px; background: #f8f9fa; border-radius: 5px;">Sat</div>
+                        <div style="text-align: center; font-weight: bold; padding: 10px; background: #f8f9fa; border-radius: 5px;">Sun</div>
+                        
+                        <div style="padding: 10px; background: white; border: 1px solid #ddd; border-radius: 5px; min-height: 150px;">
+                            <div style="font-size: 0.8rem; color: #666;">Jan 15</div>
+                            <div style="margin: 5px 0; padding: 5px; background: #e3f2fd; border-radius: 3px; font-size: 0.8rem;">9:00 - John D.</div>
+                            <div style="margin: 5px 0; padding: 5px; background: #e8f5e8; border-radius: 3px; font-size: 0.8rem;">10:30 - Jane S.</div>
+                        </div>
+                        <div style="padding: 10px; background: white; border: 1px solid #ddd; border-radius: 5px; min-height: 150px;">
+                            <div style="font-size: 0.8rem; color: #666;">Jan 16</div>
+                            <div style="margin: 5px 0; padding: 5px; background: #e3f2fd; border-radius: 3px; font-size: 0.8rem;">11:00 - Mike J.</div>
+                        </div>
+                        <div style="padding: 10px; background: white; border: 1px solid #ddd; border-radius: 5px; min-height: 150px;">
+                            <div style="font-size: 0.8rem; color: #666;">Jan 17</div>
+                        </div>
+                        <div style="padding: 10px; background: white; border: 1px solid #ddd; border-radius: 5px; min-height: 150px;">
+                            <div style="font-size: 0.8rem; color: #666;">Jan 18</div>
+                            <div style="margin: 5px 0; padding: 5px; background: #e3f2fd; border-radius: 3px; font-size: 0.8rem;">2:00 - Sarah L.</div>
+                            <div style="margin: 5px 0; padding: 5px; background: #e8f5e8; border-radius: 3px; font-size: 0.8rem;">3:30 - Tom W.</div>
+                        </div>
+                        <div style="padding: 10px; background: white; border: 1px solid #ddd; border-radius: 5px; min-height: 150px;">
+                            <div style="font-size: 0.8rem; color: #666;">Jan 19</div>
+                        </div>
+                        <div style="padding: 10px; background: #f8f9fa; border: 1px solid #ddd; border-radius: 5px; min-height: 150px;">
+                            <div style="font-size: 0.8rem; color: #666;">Jan 20</div>
+                            <div style="text-align: center; color: #666; margin-top: 50px;">Weekend</div>
+                        </div>
+                        <div style="padding: 10px; background: #f8f9fa; border: 1px solid #ddd; border-radius: 5px; min-height: 150px;">
+                            <div style="font-size: 0.8rem; color: #666;">Jan 21</div>
+                            <div style="text-align: center; color: #666; margin-top: 50px;">Weekend</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Patients Section -->
+            <div id="patients" class="dashboard-section" style="display: none;">
+                <div class="dashboard-card">
+                    <h3><i class="fas fa-users"></i> Patient Records</h3>
+                    
+                    <div style="margin-bottom: 20px;">
+                        <input type="text" placeholder="Search patients..." style="padding: 8px; margin-right: 10px; border: 1px solid #ddd; border-radius: 4px; width: 300px;">
+                        <button class="btn btn-primary">Search</button>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Patient Name</th>
+                                    <th>Type</th>
+                                    <th>Last Visit</th>
+                                    <th>Total Visits</th>
+                                    <th>Contact</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>John Doe</td>
+                                    <td>Student</td>
+                                    <td>2024-01-10</td>
+                                    <td>5</td>
+                                    <td>john.doe@university.edu</td>
+                                    <td>
+                                        <button class="btn btn-outline" style="padding: 5px 10px; margin-right: 5px;">View History</button>
+                                        <button class="btn btn-outline" style="padding: 5px 10px;">Add Notes</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Jane Smith</td>
+                                    <td>Lecturer</td>
+                                    <td>2024-01-08</td>
+                                    <td>3</td>
+                                    <td>jane.smith@university.edu</td>
+                                    <td>
+                                        <button class="btn btn-outline" style="padding: 5px 10px; margin-right: 5px;">View History</button>
+                                        <button class="btn btn-outline" style="padding: 5px 10px;">Add Notes</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Availability Section -->
+            <div id="availability" class="dashboard-section" style="display: none;">
+                <div class="dashboard-card">
+                    <h3><i class="fas fa-clock"></i> Set Availability</h3>
+                    
+                    <form id="availabilityForm">
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" checked> Monday
+                                </label>
+                                <div style="margin-left: 20px;">
+                                    <input type="time" value="09:00" style="margin-right: 5px;"> to
+                                    <input type="time" value="17:00" style="margin-left: 5px;">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" checked> Tuesday
+                                </label>
+                                <div style="margin-left: 20px;">
+                                    <input type="time" value="09:00" style="margin-right: 5px;"> to
+                                    <input type="time" value="17:00" style="margin-left: 5px;">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" checked> Wednesday
+                                </label>
+                                <div style="margin-left: 20px;">
+                                    <input type="time" value="09:00" style="margin-right: 5px;"> to
+                                    <input type="time" value="17:00" style="margin-left: 5px;">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" checked> Thursday
+                                </label>
+                                <div style="margin-left: 20px;">
+                                    <input type="time" value="09:00" style="margin-right: 5px;"> to
+                                    <input type="time" value="17:00" style="margin-left: 5px;">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" checked> Friday
+                                </label>
+                                <div style="margin-left: 20px;">
+                                    <input type="time" value="09:00" style="margin-right: 5px;"> to
+                                    <input type="time" value="17:00" style="margin-left: 5px;">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox"> Saturday
+                                </label>
+                                <div style="margin-left: 20px;">
+                                    <input type="time" value="09:00" style="margin-right: 5px;"> to
+                                    <input type="time" value="13:00" style="margin-left: 5px;">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group" style="margin-top: 20px;">
+                            <label for="breakTime">Lunch Break:</label>
+                            <input type="time" id="breakStart" value="12:00" style="margin-right: 5px;"> to
+                            <input type="time" id="breakEnd" value="13:00" style="margin-left: 5px;">
+                        </div>
+                        
+                        <button type="submit" class="btn-submit">Update Availability</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showSection(sectionName) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.dashboard-section');
+            sections.forEach(section => section.style.display = 'none');
+            
+            // Show selected section
+            document.getElementById(sectionName).style.display = 'block';
+            
+            // Update active button
+            const buttons = document.querySelectorAll('.dashboard-nav button');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        function confirmAppointment(id) {
+            if (confirm('Confirm this appointment?')) {
+                alert('Appointment confirmed! Patient will be notified.');
+                // Update UI to show confirmed status
+                location.reload();
+            }
+        }
+
+        function cancelAppointment(id) {
+            const reason = prompt('Please provide a reason for cancellation:');
+            if (reason) {
+                alert('Appointment cancelled. Patient will be notified with the reason.');
+                // Update UI to remove appointment
+                location.reload();
+            }
+        }
+
+        function markCompleted(id) {
+            if (confirm('Mark this appointment as completed?')) {
+                alert('Appointment marked as completed.');
+                // Update UI to show completed status
+                location.reload();
+            }
+        }
+
+        // Handle availability form submission
+        document.getElementById('availabilityForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Availability updated successfully!');
+        });
+    </script>
+</body>
+</html>
