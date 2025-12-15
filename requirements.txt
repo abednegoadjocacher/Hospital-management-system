@@ -8,7 +8,7 @@ click-plugins==1.1.1.2
 click-repl==0.3.0
 colorama==0.4.6
 cron_descriptor==2.0.6
-Django==5.2.4
+Django==5.2.9
 django-celery-beat==2.8.1
 django-environ==0.12.0
 django-timezone-field==7.2.1
