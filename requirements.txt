@@ -20,7 +20,7 @@ prompt_toolkit==3.0.52
 python-crontab==3.3.0
 python-dateutil==2.9.0.post0
 six==1.17.0
-sqlparse==0.5.3
+sqlparse==0.5.4
 typing_extensions==4.15.0
 tzdata==2025.2
 tzlocal==5.3.1
